@@ -106,9 +106,14 @@
       { "nome": "Misurazione Pressione Arteriosa" },
       { "nome": "Holter Cardiaco" },
       { "nome": "Holter Pressorio" },
+      { "nome": "Glicemia" },
       { "nome": "Profilo Lipidico Completo" },
       { "nome": "Emoglobina Glicata" },
-      { "nome": "Deblistering Farmaci" }
+      { "nome": "Tampone Streptococco e Covid" },
+      { "nome": "Recaller Test" },
+      { "nome": "Screening Colon-Retto" },
+      { "nome": "Deblistering Farmaci" },
+      { "nome": "Servizi CUP" }
     ]
   },
   {
@@ -221,7 +226,8 @@
       { "nome": "PSA" },
       { "nome": "Proteina C Reattiva (PCR)" },
       { "nome": "INR" },
-      { "nome": "Deblistering Farmaci" }
+      { "nome": "Deblistering Farmaci" },
+      { "nome": "Servizi CUP" }
     ]
   },
     {
@@ -415,7 +421,8 @@
       { "nome": "Ritiro Referti esami di laboratorio" },
       { "nome": "Screening Colon-Retto" },
       { "nome": "Attivazione e Assistenza SPID" },
-      { "nome": "Deblistering Farmaci" }
+      { "nome": "Deblistering Farmaci" },
+      { "nome": "Servizi CUP" }
     ]
   },
   {

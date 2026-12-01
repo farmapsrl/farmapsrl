@@ -71,7 +71,12 @@ export const sottoservizi = {
     },
     {
       nome: "Cambio medico di base o pediatra di libera scelta",
-      descrizione: "Cambio medico di base o pediatra di libera scelta per cittadini residenti nella regione. \n\n In caso di impossibilità alla registrazione, il farmacista provvede all'indirizzamento del paziente.", 
+      descrizione: "Cambio medico di base o pediatra di libera scelta per cittadini residenti nella regione. \n\n In caso di impossibilità alla registrazione, il farmacista provvede all'indirizzamento del paziente.",
+    },
+    {
+      nome: "Attivazione notifiche del Fascicolo Sanitario Elettronico (FSE)",
+      descrizione: "Attivazione delle notifiche per mail o messaggio del fascicolo sanitario elettronico, per ricevere un avviso quando sono disponibili nuovi referti e documenti sanitari.",
+      regioni: ["Lombardia"],
     },
   ],
 };

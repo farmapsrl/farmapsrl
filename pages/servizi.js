@@ -66,7 +66,10 @@ export default function Servizi() {
                         onClick={() => setSottoAperto(sottoAperto === i ? null : i)}
                         style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", border: "1px solid", borderColor: sottoAperto === i ? "#3B6D11" : "#eee", borderRadius: 10, background: sottoAperto === i ? "#EAF3DE" : "#fff", cursor: "pointer", textAlign: "left", fontSize: 14, fontWeight: 500, color: "#333" }}
                       >
-                        {s.nome}
+                        <span>
+                          {s.nome}
+                          {s.regioni && <span style={{ fontWeight: 400, color: "#666" }}> (solo {s.regioni.join(", ")})</span>}
+                        </span>
                         <span style={{ color: "#3B6D11", fontSize: 16, transition: "transform 0.2s", display: "inline-block", transform: sottoAperto === i ? "rotate(90deg)" : "none" }}>→</span>
                       </button>
                       {sottoAperto === i && (

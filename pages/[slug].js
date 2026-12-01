@@ -115,7 +115,7 @@ export default function PaginaFarmacia({ farmacia }) {
                         ))}
                       </div>
                     )}
-                    {sottoservizi[modal].map((s, i) => (
+                    {sottoservizi[modal].filter((s) => !s.regioni || s.regioni.includes(farmacia.regione)).map((s, i) => (
                       <div key={i}>
                         <button
                           onClick={() => setSottoAperto(sottoAperto === i ? null : i)}
