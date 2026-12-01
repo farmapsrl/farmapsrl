@@ -28,6 +28,8 @@ export const icone = {
   "Tampone Streptococco e Covid": <S><line x1="12" y1="2" x2="12" y2="14"/><line x1="9" y1="2" x2="15" y2="2"/><circle cx="12" cy="18" r="3"/></S>,
   "Breath Test Helicobacter Pylori": <S><path d="M4 12c0-3 2-5 5-4s3 5 6 5 5-2 5-5"/><path d="M4 12c0 3 2 5 5 4s3-5 6-5 5 2 5 5"/></S>,
   "Vaccinazione Anti-Pneumococcica": <S><path d="M19 3l2 2-9.5 9.5-4-4z"/><path d="M5 15L3 21l6-2z"/><line x1="10.5" y1="13.5" x2="13.5" y2="10.5"/></S>,
+  "Vaccinazione Anti-HPV": <S><path d="M19 3l2 2-9.5 9.5-4-4z"/><path d="M5 15L3 21l6-2z"/><line x1="10.5" y1="13.5" x2="13.5" y2="10.5"/></S>,
+  "Vaccinazione Anti-Herpes Zoster": <S><path d="M19 3l2 2-9.5 9.5-4-4z"/><path d="M5 15L3 21l6-2z"/><line x1="10.5" y1="13.5" x2="13.5" y2="10.5"/></S>,
   "Vaccinazione Antinfluenzale": <S><path d="M19 3l2 2-9.5 9.5-4-4z"/><path d="M5 15L3 21l6-2z"/><line x1="10.5" y1="13.5" x2="13.5" y2="10.5"/></S>,
   "Dosaggio Vitamina D": <S><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></S>,
   "Laboratorio Preparazione Galenica": <S><path d="M9 3h6v8l3 9H6l3-9V3z"/><line x1="9" y1="3" x2="15" y2="3"/><path d="M6 20h12"/></S>,

@@ -15,7 +15,7 @@ export const categorie = [
   {
     titolo: "Prevenzione",
     icona: "🛡️",
-    servizi: ["Vaccinazione Antinfluenzale", "Vaccinazione Anti-Pneumococcica", "Screening Colon-Retto"],
+    servizi: ["Vaccinazione Antinfluenzale", "Vaccinazione Anti-Pneumococcica", "Vaccinazione Anti-HPV", "Vaccinazione Anti-Herpes Zoster", "Screening Colon-Retto"],
   },
   {
     titolo: "Servizi al cittadino",
