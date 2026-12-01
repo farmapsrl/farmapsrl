@@ -1,0 +1,49 @@
+/* Home: titolo, valori, sedi per zona. */
+
+.hero { padding-block: 88px 80px; display: flex; flex-direction: column; gap: 30px; }
+.titolo { margin: 0; font-weight: 400; font-size: clamp(46px, 8vw, 92px); line-height: 0.98; letter-spacing: -0.035em; max-width: 960px; }
+.titolo em { font-style: normal; color: var(--verde); }
+.heroRiga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+.sottotitolo { margin: 0; font-size: 19px; color: var(--testo-2); line-height: 1.55; }
+.sottotitolo span { display: block; }
+@media (min-width: 760px) { .sottotitolo span { white-space: nowrap; } }
+.azioni { display: flex; flex-wrap: wrap; gap: 12px; }
+.zone { display: flex; flex-wrap: wrap; gap: 8px; }
+.zonaPv { color: #2A500C; background: #E8F1DC; }
+.zonaMi { color: #0C447C; background: #E6F1FB; }
+.zonaPc { color: #633806; background: #FAEEDA; }
+
+.sezione { border-top: 1px solid var(--linea); }
+
+/* Valori: quattro colonne divise da linee sottili */
+.valori { padding-block: 80px 88px; display: flex; flex-direction: column; gap: 44px; }
+.valoriIntro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.valoriFrase { margin: 0; font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
+.griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.valore { padding: 0 28px; border-left: 1px solid var(--linea); display: flex; flex-direction: column; gap: 14px; }
+.valore:first-child { padding-left: 0; border-left: 0; }
+.valore::before { content: ""; width: 28px; height: 2px; background: var(--verde); }
+.valore h3 { margin: 0; font-size: 30px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+.valore p { margin: 0; color: var(--testo-2); font-size: 15px; line-height: 1.65; }
+@media (max-width: 900px) {
+  .griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .valore:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .griglia { grid-template-columns: 1fr; }
+  .valore { padding: 0; border-left: 0; }
+}
+
+/* Sedi per zona */
+.sedi { padding-block: 72px 88px; display: flex; flex-direction: column; gap: 36px; }
+.sediIntro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.vediTutte { color: var(--verde); font-weight: 600; text-decoration: none; font-size: 15px; }
+.vediTutte:hover { text-decoration: underline; }
+.colonne { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; align-items: start; }
+@media (max-width: 900px) { .colonne { grid-template-columns: 1fr; row-gap: 36px; } }
+.zonaTesta { margin: 0; display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--inchiostro); font-size: 16px; font-weight: 600; }
+.sede { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--linea); text-decoration: none; }
+.sede:hover .sedeNome { color: var(--verde); }
+.sedeNome { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 17px; font-weight: 500; }
+.sedeInfo { font-size: 14px; color: var(--testo-2); font-variant-numeric: tabular-nums; }
+.tipo { font-size: 11px; font-weight: 500; color: var(--testo-2); border: 1px solid var(--linea); border-radius: 999px; padding: 1px 8px; }
