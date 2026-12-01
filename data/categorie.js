@@ -38,3 +38,16 @@ export const categorie = [
     servizi: ["Misurazione Peso Corporeo", "Noleggio Ausili e Dispositivi Medici", "Noleggio Magnetoterapia", "Foratura Lobi", "Foratura Lobi e Naso"],
   },
 ];
+// Servizi per cui mostrare l'etichetta "Su prenotazione" (uguale in tutte le sedi).
+export const suPrenotazione = [
+  "Holter Cardiaco",
+  "Holter Pressorio",
+  "Breath Test Helicobacter Pylori",
+  "Recaller Test",
+  "Vaccinazione Antinfluenzale",
+  "Vaccinazione Anti-Pneumococcica",
+  "Vaccinazione Anti-HPV",
+  "Vaccinazione Anti-Herpes Zoster",
+  "Consulenza Nutrizionista",
+  "Consulenza Fisioterapista",
+];

@@ -1,16 +1,18 @@
 import Head from "next/head";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useState, useEffect, useRef } from "react";
 import farmacie from "../farmacie.json";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import descrizioni, { sottoservizi, descrizioniRegionali } from "../data/descrizioni";
-import { categorie, normalizza } from "../data/categorie";
-import icone from "../data/icone";
-import { IcoPin, IcoPhone, IcoClock, IcoMail, IcoChat, IcoX } from "../components/Icone";
-import { isAperta, buildOpeningHours } from "../lib/orari";
+import { categorie, normalizza, suPrenotazione } from "../data/categorie";
+import { IcoPin, IcoPhone, IcoClock, IcoMail, IcoChat, IcoX, IcoCategoria, IcoInstagram, IcoFacebook } from "../components/Icone";
+import { isAperta, prossimaApertura, chiusuraFasciaAttuale, buildOpeningHours } from "../lib/orari";
+import { classeZona, coloreCategoria } from "../lib/tema";
 import { SITE_URL } from "../lib/site";
 import useMounted from "../lib/useMounted";
+import s from "../styles/Farmacia.module.css";
 
 function trackEvent(eventName, params) {
   if (typeof window !== "undefined" && window.gtag) {
@@ -28,36 +30,128 @@ export async function getStaticProps({ params }) {
   return { props: { farmacia } };
 }
 
+// "Farmacia Giardino, Viale Ludovico il Moro 43, 27100 Pavia" → "Viale Ludovico il Moro 43, 27100 Pavia"
+const indirizzoBreve = (f) => f.indirizzo.split(", ").slice(1).join(", ");
+const urlMappe = (f) => "https://www.google.com/maps/search/" + encodeURIComponent(f.indirizzo);
+const telHref = (t) => "tel:" + t.replace(/\s+/g, "");
+const categoriaDi = (nome) => categorie.find((c) => c.servizi.includes(normalizza(nome)));
+
+function Stato({ farmacia }) {
+  if (isAperta(farmacia)) {
+    const chiude = chiusuraFasciaAttuale(farmacia);
+    return <span className="stato aperta"><span className="punto" />Aperta ora{chiude ? ` · chiude alle ${chiude}` : ""}</span>;
+  }
+  const apre = prossimaApertura(farmacia);
+  return <span className="stato chiusa"><span className="punto" />Chiusa{apre ? ` · ${apre.charAt(0).toLowerCase()}${apre.slice(1)}` : ""}</span>;
+}
+
+function FinestraServizio({ nome, farmacia, waNumero, onChiudi }) {
+  const chiudiRef = useRef(null);
+  useEffect(() => { chiudiRef.current?.focus(); }, []);
+
+  const cat = categoriaDi(nome);
+  const servizio = farmacia.servizi.find((x) => x.nome === nome);
+  // Se c'è un testo per la regione della farmacia, mostra solo quello al posto dei sottoservizi regionali.
+  const regionale = descrizioniRegionali[nome] ? descrizioniRegionali[nome][farmacia.regione] : null;
+  const voci = sottoservizi[nome] && !regionale
+    ? sottoservizi[nome].filter((v) => !v.regioni || v.regioni.includes(farmacia.regione))
+    : null;
+  const testo = voci ? descrizioni[nome] : (regionale || descrizioni[nome] || "Contattaci per informazioni dettagliate su questo servizio.");
+  const altre = farmacie.filter((f) => f.slug !== farmacia.slug && f.servizi && f.servizi.some((x) => x.nome === nome));
+
+  return (
+    <div className="velo" onClick={onChiudi}>
+      <div className={`finestra cat-${coloreCategoria[cat?.titolo] || "altri"}`} role="dialog" aria-modal="true" aria-labelledby="titolo-servizio" onClick={(e) => e.stopPropagation()}>
+        <button ref={chiudiRef} type="button" className="finestra-chiudi" onClick={onChiudi} aria-label="Chiudi"><IcoX /></button>
+        <div className="finestra-testa">
+          <span className="finestra-icona"><IcoCategoria titolo={cat?.titolo} size={20} /></span>
+          <div>
+            <div className="finestra-categoria">{cat ? cat.titolo : "Servizio"}</div>
+            <h2 id="titolo-servizio" className="finestra-titolo">{nome}</h2>
+            {suPrenotazione.includes(normalizza(nome)) && <div style={{ marginTop: 8 }}><span className="su-prenotazione">Su prenotazione</span></div>}
+          </div>
+        </div>
+        <div className="finestra-corpo">
+          {testo && testo.split("\n\n").map((par, i) => <p key={i}>{par.trim()}</p>)}
+          {voci && voci.map((v) => (
+            <details key={v.nome} className="voce-espandibile">
+              <summary>{v.nome}</summary>
+              <div>{(v.descrizione || "Descrizione non ancora disponibile.").replace(/\n\n\s*/g, "\n\n")}</div>
+            </details>
+          ))}
+          {servizio?.dettagli && (
+            <div>
+              <strong style={{ fontSize: 14, fontWeight: 600 }}>Disponibile in questa sede</strong>
+              <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+                {servizio.dettagli.map((d) => <li key={d}>{d}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+        {altre.length > 0 && (
+          <div className="finestra-sezione">
+            <small>Disponibile anche in</small>
+            <div className="elenco-chip">
+              {altre.map((f) => <a key={f.slug} href={"/" + f.slug}>{f.nome}</a>)}
+            </div>
+          </div>
+        )}
+        <div className="finestra-azioni">
+          <a className="btn btn-primario" href={telHref(farmacia.telefono)} onClick={() => trackEvent("click_chiama", { farmacia: farmacia.nome, posizione: "modal" })}>
+            <IcoPhone size={15} /> Chiama per informazioni
+          </a>
+          {waNumero && (
+            <a className="btn btn-secondario" href={"https://wa.me/" + waNumero} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_whatsapp", { farmacia: farmacia.nome, posizione: "modal" })}>
+              <IcoChat size={15} /> WhatsApp
+            </a>
+          )}
+          {farmacia.email && (
+            <a className="btn btn-secondario" href={"mailto:" + farmacia.email} onClick={() => trackEvent("click_email", { farmacia: farmacia.nome, posizione: "modal" })}>
+              <IcoMail size={15} /> Email
+            </a>
+          )}
+        </div>
+        <div className="finestra-avvertenza">
+          Le informazioni su questo servizio hanno scopo puramente informativo e non sostituiscono il parere del medico o del farmacista.
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PaginaFarmacia({ farmacia }) {
   const mounted = useMounted();
   const [modal, setModal] = useState(null);
-  const [sottoAperto, setSottoAperto] = useState(null);
-  const chiudiModal = () => { setModal(null); setSottoAperto(null); };
+  const [scheda, setScheda] = useState("servizi");
+  const ultimoServizio = useRef(null);
 
   useEffect(() => {
     if (!modal) return;
-    const onKey = (e) => { if (e.key === "Escape") { setModal(null); setSottoAperto(null); } };
+    const onKey = (e) => { if (e.key === "Escape") setModal(null); };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    const origine = ultimoServizio.current;
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      origine?.focus();
+    };
   }, [modal]);
 
-  const aperta = mounted ? isAperta(farmacia) : false;
   const haServizi = farmacia.servizi && farmacia.servizi.length > 0;
   const haCosmetici = farmacia.cosmetici && farmacia.cosmetici.length > 0;
-  const servizioCorrente = modal ? farmacia.servizi.find((s) => s.nome === modal) : null;
-  // Se c'è un testo per la regione della farmacia, mostra solo quello al posto dei sottoservizi regionali.
-  const descrizioneRegionale = modal && descrizioniRegionali[modal] ? descrizioniRegionali[modal][farmacia.regione] : null;
-  const altre = modal
-    ? farmacie.filter((f) => f.slug !== farmacia.slug && f.servizi && f.servizi.some((s) => s.nome === modal))
-    : [];
+  // Sedi senza servizi ma con cosmetici (es. la parafarmacia): si mostrano direttamente i marchi.
+  const schedaAttiva = !haServizi && haCosmetici ? "cosmetici" : scheda;
   // "whatsapp": false = WhatsApp non attivo; se assente si usa il telefono (WhatsApp Business su fisso).
-  const haWhatsapp = farmacia.whatsapp !== false;
-  const waNumero = (farmacia.whatsapp || farmacia.telefono).replace(/\s+/g, "").replace("+", "");
+  const waNumero = farmacia.whatsapp === false ? null : (farmacia.whatsapp || farmacia.telefono).replace(/\s+/g, "").replace("+", "");
   const tipo = { parafarmacia: "Parafarmacia", dispensario: "Dispensario" }[farmacia.tipo] || "Farmacia";
+  const dispensario = farmacie.find((f) => f.tipo === "dispensario" && f.farmaciaDiRiferimento === farmacia.slug);
+  const riferimento = farmacia.farmaciaDiRiferimento ? farmacie.find((f) => f.slug === farmacia.farmaciaDiRiferimento) : null;
+  const cap = (farmacia.indirizzo.match(/\b\d{5}\b/) || [])[0];
 
   const titolo = `${farmacia.nome} - ${farmacia.citta} | Gruppo FarmaP`;
   const descrizione = haServizi
-    ? `${farmacia.nome} a ${farmacia.citta}. Orari, servizi e contatti. ${farmacia.servizi.slice(0, 3).map(s => s.nome).join(", ")} e molto altro. ${tipo} di prossimità del Gruppo FarmaP.`
+    ? `${farmacia.nome} a ${farmacia.citta}. Orari, servizi e contatti. ${farmacia.servizi.slice(0, 3).map((x) => x.nome).join(", ")} e molto altro. ${tipo} di prossimità del Gruppo FarmaP.`
     : `${farmacia.nome} a ${farmacia.citta}. Orari, contatti e indicazioni. ${tipo} di prossimità del Gruppo FarmaP.`;
 
   return (
@@ -82,9 +176,12 @@ export default function PaginaFarmacia({ farmacia }) {
                 "streetAddress": farmacia.indirizzo.split(", ").slice(1, -1).join(", "),
                 "addressLocality": farmacia.citta,
                 "addressRegion": farmacia.provincia,
+                ...(cap ? { "postalCode": cap } : {}),
                 "addressCountry": "IT"
               },
+              ...(farmacia.lat && farmacia.lng ? { "geo": { "@type": "GeoCoordinates", "latitude": farmacia.lat, "longitude": farmacia.lng } } : {}),
               "telephone": farmacia.telefono,
+              ...(farmacia.email ? { "email": farmacia.email } : {}),
               "openingHours": buildOpeningHours(farmacia.orarioApertura),
               "url": `${SITE_URL}/${farmacia.slug}`
             })
@@ -92,300 +189,191 @@ export default function PaginaFarmacia({ farmacia }) {
         />
       </Head>
 
-      <div style={{ fontFamily: "var(--font-lexend), sans-serif", width: "100%", minHeight: "100vh", background: "#f7f7f5" }}>
-
-        {modal && (
-          <div onClick={() => chiudiModal()} style={{ position: "fixed", top: 0, left: 0, width: "100%", height: "100%", background: "rgba(0,0,0,0.4)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", boxSizing: "border-box" }}>
-            <div role="dialog" aria-modal="true" aria-label={modal} onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 16, padding: "2rem", maxWidth: 520, width: "100%", position: "relative", maxHeight: "90vh", overflowY: "auto" }}>
-              <button onClick={() => chiudiModal()} aria-label="Chiudi" autoFocus style={{ position: "absolute", top: 16, right: 16, background: "none", border: "none", cursor: "pointer", color: "#aaa", display: "flex", alignItems: "center", padding: 4 }}><IcoX /></button>
-              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
-                <div style={{ background: "#EAF3DE", borderRadius: 10, padding: 10, flexShrink: 0 }}>
-                  {icone[modal] || icone["Misurazione Pressione Arteriosa"]}
-                </div>
-                <div>
-                  <div style={{ fontSize: 11, color: "#3B6D11", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>Servizio</div>
-                  <h2 style={{ fontFamily: "var(--font-lexend), sans-serif", fontSize: 20, fontWeight: 400, margin: 0 }}>{modal}</h2>
-                </div>
-              </div>
-              <div style={{ marginBottom: 24 }}>
-                {sottoservizi[modal] && !descrizioneRegionale ? (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    {descrizioni[modal] && (
-                      <div style={{ fontSize: 14, color: "#555", lineHeight: 1.8, marginBottom: 12 }}>
-                        {descrizioni[modal].split("\n\n").map((par, i) => (
-                          <p key={i} style={{ marginBottom: 8 }}>{par}</p>
-                        ))}
-                      </div>
-                    )}
-                    {sottoservizi[modal].filter((s) => !s.regioni || s.regioni.includes(farmacia.regione)).map((s, i) => (
-                      <div key={i}>
-                        <button
-                          onClick={() => setSottoAperto(sottoAperto === i ? null : i)}
-                          style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", border: "1px solid", borderColor: sottoAperto === i ? "#3B6D11" : "#eee", borderRadius: 10, background: sottoAperto === i ? "#EAF3DE" : "#fff", cursor: "pointer", textAlign: "left", fontSize: 14, fontWeight: 500, color: "#333" }}
-                        >
-                          {s.nome}
-                          <span style={{ color: "#3B6D11", fontSize: 16, display: "inline-block", transform: sottoAperto === i ? "rotate(90deg)" : "none" }}>→</span>
-                        </button>
-                        {sottoAperto === i && (
-                          <div style={{ padding: "12px 16px", fontSize: 13, color: "#555", lineHeight: 1.8, borderLeft: "2px solid #C0DD97", marginLeft: 8, marginTop: 4 }}>
-                            {s.descrizione || "Descrizione non ancora disponibile."}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div style={{ fontSize: 14, color: "#555", lineHeight: 1.8 }}>
-                    {(descrizioneRegionale || descrizioni[modal] || "Contattaci per informazioni dettagliate su questo servizio.").split("\n\n").map((par, i) => (
-                      <p key={i} style={{ marginBottom: 10 }}>{par}</p>
-                    ))}
-                    {servizioCorrente?.dettagli && (
-                      <div style={{ marginTop: 16 }}>
-                        <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 10 }}>Disponibile in questa sede</div>
-                        <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6 }}>
-                          {servizioCorrente.dettagli.map((d, i) => (
-                            <li key={i} style={{ fontSize: 13, color: "#444" }}>{d}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              {altre.length > 0 && (
-                <div style={{ borderTop: "1px solid #eee", paddingTop: 20, marginBottom: 20 }}>
-                  <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>Disponibile anche in</div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    {altre.map((f) => (
-                      <a key={f.slug} href={"/" + f.slug} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", border: "1px solid #eee", borderRadius: 10, textDecoration: "none", color: "#333", fontSize: 13 }}>
-                        <div>
-                          <div style={{ fontWeight: 500 }}>{f.nome}</div>
-                          <div style={{ fontSize: 11, color: "#aaa", marginTop: 2 }}>{f.citta}</div>
-                        </div>
-                        <span style={{ color: "#3B6D11" }}>→</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div style={{ borderTop: "1px solid #eee", paddingTop: 14, marginBottom: 16, fontSize: 11, color: "#bbb", lineHeight: 1.6 }}>
-                Le informazioni su questo servizio hanno scopo puramente informativo e non sostituiscono il parere del medico o del farmacista.
-              </div>
-              <div style={{ borderTop: "1px solid #eee", paddingTop: 16, display: "flex", flexDirection: "column", gap: 12 }}>
-                <a href={"tel:" + farmacia.telefono} onClick={() => trackEvent("click_chiama", { farmacia: farmacia.nome, posizione: "modal" })} style={{ fontSize: 13, color: "#3B6D11", fontWeight: 500, textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
-                  <IcoPhone /> Chiama per informazioni →
-                </a>
-                {haWhatsapp && (
-                  <a href={"https://wa.me/" + waNumero} onClick={() => trackEvent("click_whatsapp", { farmacia: farmacia.nome, posizione: "modal" })} target="_blank" rel="noreferrer" style={{ fontSize: 13, color: "#25D366", fontWeight: 500, textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
-                    <IcoChat /> Scrivici su WhatsApp →
-                  </a>
-                )}
-                {farmacia.email && (
-                  <a href={"mailto:" + farmacia.email} onClick={() => trackEvent("click_email", { farmacia: farmacia.nome, posizione: "modal" })} style={{ fontSize: 13, color: "#3B6D11", fontWeight: 500, textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
-                    <IcoMail /> Scrivici per email →
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
+      <div className="sito">
+        {modal && <FinestraServizio nome={modal} farmacia={farmacia} waNumero={waNumero} onChiudi={() => setModal(null)} />}
 
         <Nav />
         <main>
-          <div style={{ background: "#fff", borderBottom: "1px solid #eee", padding: "2.5rem 2rem 4rem" }}>
-            <div style={{ maxWidth: 900, margin: "0 auto", display: "flex", gap: 48, alignItems: "flex-start", flexWrap: "wrap" }}>
-              <div style={{ flex: 1, minWidth: 280 }}>
-                <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>FarmaP · {farmacia.citta}</div>
-                <h1 style={{ fontFamily: "var(--font-lexend), sans-serif", fontSize: 52, fontWeight: 400, marginBottom: 12, lineHeight: 1.1 }}>{farmacia.nome}</h1>
-                <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
-                  <a href={"https://www.google.com/maps/search/" + encodeURIComponent(farmacia.indirizzo)} target="_blank" rel="noreferrer" style={{ fontSize: 13, color: "#888", textDecoration: "none", display: "flex", alignItems: "center", gap: 5 }}>
-                    <IcoPin /> <span style={{ borderBottom: "1px solid #ddd" }}>{farmacia.indirizzo}</span>
-                  </a>
-                  {mounted && (
-                    <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 20, background: aperta ? "#EAF3DE" : "#f5f5f5", color: aperta ? "#3B6D11" : "#888", border: "1px solid " + (aperta ? "#C0DD97" : "#ddd"), display: "inline-flex", alignItems: "center", gap: 5 }}>
-                      <span className={aperta ? "dot-aperta" : "dot-chiusa"} />
-                      {aperta ? "Aperta ora" : "Chiusa"}
-                    </span>
-                  )}
-                  {farmacia.distributoreH24 && (
-                    <span style={{ fontSize: 12, padding: "4px 12px", borderRadius: 20, background: "#EAF3DE", color: "#3B6D11", border: "1px solid #C0DD97", display: "inline-flex", alignItems: "center", gap: 5 }}>
-                      <IcoClock /> Distributore H24
-                    </span>
-                  )}
-                </div>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 28 }}>
-                  <a href={"https://www.google.com/maps/search/" + encodeURIComponent(farmacia.indirizzo)} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_indicazioni", { farmacia: farmacia.nome })} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, textDecoration: "none", color: "#fff", background: "#3B6D11", border: "1px solid #3B6D11" }}>
-                    <IcoPin size={15} /> Indicazioni
-                  </a>
-                  <a href={"tel:" + farmacia.telefono} onClick={() => trackEvent("click_chiama", { farmacia: farmacia.nome, posizione: "header" })} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", border: "1px solid #ddd", borderRadius: 10, fontSize: 14, fontWeight: 500, textDecoration: "none", color: "#444", background: "#fff" }}>
-                    <IcoPhone size={15} /> Chiama
-                  </a>
-                  {haWhatsapp && (
-                    <a href={"https://wa.me/" + waNumero} onClick={() => trackEvent("click_whatsapp", { farmacia: farmacia.nome, posizione: "header" })} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", border: "1px solid #ddd", borderRadius: 10, fontSize: 14, fontWeight: 500, textDecoration: "none", color: "#444", background: "#fff" }}>
-                      <IcoChat size={15} /> WhatsApp
-                    </a>
-                  )}
-                  {farmacia.email && (
-                    <a href={"mailto:" + farmacia.email} onClick={() => trackEvent("click_email", { farmacia: farmacia.nome, posizione: "header" })} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", border: "1px solid #ddd", borderRadius: 10, fontSize: 14, fontWeight: 500, textDecoration: "none", color: "#444", background: "#fff" }}>
-                      <IcoMail size={15} /> Email
-                    </a>
-                  )}
-                  {farmacia.social && farmacia.social.facebook && (
-                    <a href={farmacia.social.facebook} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", border: "1px solid #ddd", borderRadius: 10, fontSize: 14, fontWeight: 500, textDecoration: "none", color: "#444", background: "#fff" }}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                      Facebook
-                    </a>
-                  )}
-                  {farmacia.social && farmacia.social.instagram && (
-                    <a href={farmacia.social.instagram} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", border: "1px solid #ddd", borderRadius: 10, fontSize: 14, fontWeight: 500, textDecoration: "none", color: "#444", background: "#fff" }}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                      </svg>
-                      Instagram
-                    </a>
-                  )}
+          <section className={`contenitore ${s.testa}`}>
+            <Link className={s.indietro} href="/sedi">← Tutte le sedi</Link>
+            <h1 className={`titolo-pagina ${s.titolo}`}>
+              <span className={`segno-zona grande ${classeZona[farmacia.provincia] || ""}`} aria-hidden="true" />
+              {farmacia.nome}
+            </h1>
+            <div className={s.meta}>
+              {mounted && <Stato farmacia={farmacia} />}
+              {farmacia.distributoreH24 && <span className={`pillola ${s.h24}`}><IcoClock /> Distributore H24</span>}
+              <a className={s.indirizzo} href={urlMappe(farmacia)} target="_blank" rel="noreferrer">{indirizzoBreve(farmacia)}</a>
+            </div>
+            <div className={s.azioni}>
+              <a className="btn btn-primario" href={urlMappe(farmacia)} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_indicazioni", { farmacia: farmacia.nome })}>
+                <IcoPin size={15} /> Indicazioni
+              </a>
+              <a className="btn btn-secondario" href={telHref(farmacia.telefono)} onClick={() => trackEvent("click_chiama", { farmacia: farmacia.nome, posizione: "header" })}>
+                <IcoPhone size={15} /> Chiama
+              </a>
+              {waNumero && (
+                <a className="btn btn-secondario" href={"https://wa.me/" + waNumero} target="_blank" rel="noreferrer" onClick={() => trackEvent("click_whatsapp", { farmacia: farmacia.nome, posizione: "header" })}>
+                  <IcoChat size={15} /> WhatsApp
+                </a>
+              )}
+              {farmacia.email && (
+                <a className="btn btn-secondario" href={"mailto:" + farmacia.email} onClick={() => trackEvent("click_email", { farmacia: farmacia.nome, posizione: "header" })}>
+                  <IcoMail size={15} /> Email
+                </a>
+              )}
+              {farmacia.social?.facebook && (
+                <a className="btn btn-secondario" href={farmacia.social.facebook} target="_blank" rel="noreferrer"><IcoFacebook size={15} /> Facebook</a>
+              )}
+              {farmacia.social?.instagram && (
+                <a className="btn btn-secondario" href={farmacia.social.instagram} target="_blank" rel="noreferrer"><IcoInstagram size={15} /> Instagram</a>
+              )}
+            </div>
+          </section>
+
+          <section className={s.info} aria-label="Orari e contatti">
+            <div className={`contenitore ${s.infoRiga}`}>
+              <div className={s.cella}>
+                <span className={s.cellaIcona}><IcoClock size={18} /></span>
+                <div>
+                  <span className={s.cellaEtichetta}>Orari</span>
+                  <dl className={s.orari}>
+                    {(farmacia.orari || []).map(([giorno, ore]) => (
+                      <div key={giorno} style={{ display: "contents" }}>
+                        <dt>{giorno}</dt>
+                        <dd className={ore === "Chiusa" ? s.chiusa : undefined}>{ore.replace(" / ", " · ")}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {farmacia.notaOrari && <div className={s.notaOrari}>{farmacia.notaOrari}</div>}
                 </div>
               </div>
-              {farmacia.orari && (
-                <div style={{ flexShrink: 0 }}>
-                  <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>Orari</div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                    {farmacia.orari.map(([giorno, ore], i) => (
-                      <div key={i} style={{ display: "flex", gap: 16, fontSize: 13 }}>
-                        <span style={{ color: "#aaa", minWidth: 80 }}>{giorno}</span>
-                        <span style={{ color: ore === "Chiusa" ? "#ccc" : "#333", fontWeight: ore === "Chiusa" ? 400 : 500 }}>{ore}</span>
-                      </div>
-                    ))}
-                  </div>
-                  {farmacia.notaOrari && (
-                    <div style={{ fontSize: 12, color: "#3B6D11", marginTop: 10 }}>{farmacia.notaOrari}</div>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div style={{ padding: "4rem 2rem" }}>
-            <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-              {haServizi && haCosmetici && (
-                <div style={{ display: "flex", gap: 28, marginBottom: 32, marginTop: 16, borderBottom: "2px solid #eee", paddingBottom: 12 }}>
-                  {haServizi && (
-                    <span style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: 1, fontWeight: 700, color: "#3B6D11", borderBottom: "2px solid #3B6D11", paddingBottom: 12, marginBottom: -14, cursor: "default" }}>
-                      Servizi disponibili
-                    </span>
-                  )}
-                  <a href={"/cosmetici/" + farmacia.slug} style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: 1, fontWeight: haServizi ? 500 : 700, color: haServizi ? "#aaa" : "#3B6D11", borderBottom: haServizi ? "none" : "2px solid #3B6D11", textDecoration: "none", paddingBottom: 12, marginBottom: -14, cursor: haServizi ? "pointer" : "default" }}>
-                    Linee cosmetiche
+              <div className={s.cella}>
+                <span className={s.cellaIcona}><IcoPhone size={18} /></span>
+                <div>
+                  <span className={s.cellaEtichetta}>Telefono{waNumero ? " e WhatsApp" : ""}</span>
+                  <a className={s.cellaValore} href={telHref(farmacia.telefono)} onClick={() => trackEvent("click_chiama", { farmacia: farmacia.nome, posizione: "info" })}>
+                    {farmacia.telefono.replace("+39 ", "")}
                   </a>
                 </div>
-              )}
-              {(() => {
-                const dispensario = farmacie.find((f) => f.tipo === "dispensario" && f.farmaciaDiRiferimento === farmacia.slug);
-                if (!dispensario) return null;
-                return (
-                  <div style={{ marginBottom: 48, padding: "1.5rem", background: "#EAF3DE", border: "1px solid #C0DD97", borderRadius: 14 }}>
-                    <div style={{ fontSize: 11, color: "#3B6D11", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>Gestiamo anche</div>
-                    <div style={{ fontFamily: "var(--font-lexend), sans-serif", fontSize: 18, fontWeight: 400, marginBottom: 8, color: "#1a1a1a" }}>{dispensario.nome}</div>
-                    <div style={{ fontSize: 13, color: "#555", marginBottom: 6, display: "flex", alignItems: "flex-start", gap: 8 }}>
-                      <IcoPin /><span>{dispensario.indirizzo}</span>
-                    </div>
-                    {dispensario.telefono && dispensario.telefono !== "+39 0000 000000" && (
-                      <div style={{ fontSize: 13, color: "#555", marginBottom: 6, display: "flex", alignItems: "center", gap: 8 }}>
-                        <IcoPhone /><span>{dispensario.telefono}</span>
-                      </div>
-                    )}
-                    {dispensario.orari && dispensario.orari.length > 0 && (
-                      <div style={{ fontSize: 13, color: "#555", display: "flex", alignItems: "center", gap: 8 }}>
-                        <IcoClock /><span>{dispensario.orari[0][1]}</span>
-                      </div>
-                    )}
+              </div>
+              {farmacia.email ? (
+                <div className={s.cella}>
+                  <span className={s.cellaIcona}><IcoMail size={18} /></span>
+                  <div>
+                    <span className={s.cellaEtichetta}>Email</span>
+                    <a className={s.cellaValore} href={"mailto:" + farmacia.email} onClick={() => trackEvent("click_email", { farmacia: farmacia.nome, posizione: "info" })}>{farmacia.email}</a>
                   </div>
-                );
-              })()}
-              {haServizi ? (
-                <div style={{ marginBottom: 48, display: "flex", flexDirection: "column", gap: 36 }}>
-                  {categorie.map((cat) => {
-                    const serviziFarmacia = farmacia.servizi.filter((s) =>
-                      cat.servizi.includes(normalizza(s.nome))
-                    );
-                    if (serviziFarmacia.length === 0) return null;
-                    return (
-                      <div key={cat.titolo}>
-                        <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 14 }}>{cat.titolo}</div>
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 14 }}>
-                          {serviziFarmacia.map((s, i) => (
-                            <div
-                              key={i}
-                              role="button"
-                              tabIndex={0}
-                              onClick={() => { setModal(s.nome); trackEvent("click_servizio", { farmacia: farmacia.nome, servizio: s.nome }); }}
-                              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}
-                              onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#3B6D11"; e.currentTarget.style.background = "#EEF5E8"; e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 6px 20px rgba(59,109,17,0.1)"; }}
-                              onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#eee"; e.currentTarget.style.background = "#fff"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
-                              style={{ background: "#fff", border: "1px solid #eee", borderRadius: 14, padding: "1.25rem", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "flex-start", transition: "border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s" }}
-                            >
-                              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                                <div style={{ width: 36, height: 36, borderRadius: 10, background: "#EAF3DE", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                                  {icone[s.nome] || icone["Misurazione Pressione Arteriosa"]}
-                                </div>
-                                <div style={{ fontSize: 14, fontWeight: 500, color: "#222", lineHeight: 1.4 }}>{s.nome}</div>
-                              </div>
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 8, flexShrink: 0 }}><polyline points="9 18 15 12 9 6"/></svg>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : haCosmetici ? (
-                // Sedi senza servizi ma con cosmetici (es. la parafarmacia): mostra direttamente i marchi.
-                <div style={{ marginBottom: 48, marginTop: 16 }}>
-                  <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 20 }}>Linee cosmetiche</div>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 20 }}>
-                    {farmacia.cosmetici.map((c, i) => (
-                      <div key={i} style={{ background: "#fff", border: "1px solid #eee", borderRadius: 14, padding: "2rem 1.5rem", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, minHeight: 140 }}>
-                        <Image src={c.logo} alt={c.brand} width={200} height={70} style={{ maxWidth: "100%", width: "auto", height: "auto", maxHeight: 70, objectFit: "contain", transform: `scale(${c.scale || 1})` }} />
-                        <span style={{ fontSize: 13, color: "#555", fontWeight: 500, textAlign: "center" }}>{c.brand}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p style={{ fontSize: 14, color: "#666", lineHeight: 1.8, marginTop: 24 }}>
-                    Oltre ai marchi in evidenza, questa sede tratta un&apos;ampia selezione di prodotti cosmetici e dermatologici di altri brand. Se non trovi ciò che cerchi, puoi richiederlo direttamente: provvederemo all&apos;ordine nel minor tempo possibile.
-                  </p>
                 </div>
               ) : (
-                <div style={{ marginBottom: 48, padding: "2rem", background: "#fff", border: "1px solid #eee", borderRadius: 14, fontSize: 14, color: "#666" }}>
-                  Contattaci per informazioni sui servizi disponibili.
+                <div className={s.cella}>
+                  <span className={s.cellaIcona}><IcoPin size={18} /></span>
+                  <div>
+                    <span className={s.cellaEtichetta}>Indirizzo</span>
+                    <a className={s.cellaValore} href={urlMappe(farmacia)} target="_blank" rel="noreferrer">{indirizzoBreve(farmacia)}</a>
+                  </div>
                 </div>
               )}
             </div>
-          </div>
+          </section>
+
+          <section className={`contenitore ${s.corpo}`}>
+            {riferimento && (
+              <div className={s.riquadro}>
+                <div><span>Dispensario gestito da</span><strong>{riferimento.nome}</strong></div>
+                <a className="btn btn-secondario" href={"/" + riferimento.slug}>Vai alla farmacia →</a>
+              </div>
+            )}
+
+            {haServizi && haCosmetici ? (
+              <div className={s.schede} role="tablist" aria-label="Contenuti della sede">
+                <button type="button" role="tab" className={s.scheda} aria-selected={schedaAttiva === "servizi"} onClick={() => setScheda("servizi")}>Servizi</button>
+                <button type="button" role="tab" className={s.scheda} aria-selected={schedaAttiva === "cosmetici"} onClick={() => setScheda("cosmetici")}>Linee cosmetiche</button>
+              </div>
+            ) : (
+              <div className="occhiello">{schedaAttiva === "cosmetici" ? "Linee cosmetiche" : "Servizi"}</div>
+            )}
+
+            {schedaAttiva === "servizi" && (haServizi ? (
+              <div className={s.categorie}>
+                {categorie.map((cat) => {
+                  const lista = farmacia.servizi.filter((x) => cat.servizi.includes(normalizza(x.nome)));
+                  if (lista.length === 0) return null;
+                  return (
+                    <div key={cat.titolo} className={`cat-${coloreCategoria[cat.titolo] || "altri"}`}>
+                      <div className={s.catTesta}>
+                        <span className={s.catIcona}><IcoCategoria titolo={cat.titolo} /></span>
+                        <h2 className={s.catNome}>{cat.titolo}</h2>
+                      </div>
+                      {lista.map((x) => (
+                        <button
+                          key={x.nome}
+                          type="button"
+                          className={s.servizio}
+                          onClick={(e) => { ultimoServizio.current = e.currentTarget; setModal(x.nome); trackEvent("click_servizio", { farmacia: farmacia.nome, servizio: x.nome }); }}
+                        >
+                          <span className={s.servizioNome}>
+                            {x.nome}
+                            {suPrenotazione.includes(normalizza(x.nome)) && <span className="su-prenotazione">Su prenotazione</span>}
+                          </span>
+                          <span className={s.freccia} aria-hidden="true">→</span>
+                        </button>
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className={s.vuoto}>Contattaci per informazioni sui servizi disponibili in questa sede.</p>
+            ))}
+
+            {schedaAttiva === "cosmetici" && haCosmetici && (
+              <>
+                <div className={s.marchi}>
+                  {farmacia.cosmetici.map((c) => (
+                    <div key={c.brand} className={s.marchio}>
+                      <Image src={c.logo} alt={c.brand} width={200} height={70} style={{ transform: `scale(${c.scale || 1})` }} />
+                      <span>{c.brand}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className={s.notaMarchi}>
+                  Oltre ai marchi in evidenza, questa sede tratta molti altri prodotti cosmetici e dermatologici. Se non trovi ciò che cerchi, puoi richiederlo direttamente: provvederemo all&apos;ordine nel minor tempo possibile.
+                </p>
+              </>
+            )}
+
+            {dispensario && (
+              <div className={s.riquadro}>
+                <div>
+                  <span>Gestiamo anche</span>
+                  <strong>{dispensario.nome}</strong>
+                  <span>{indirizzoBreve(dispensario)}{dispensario.orari?.[0] ? ` · ${dispensario.orari[0][0]} ${dispensario.orari[0][1]}` : ""}</span>
+                </div>
+                <a className="btn btn-secondario" href={"/" + dispensario.slug}>Vedi il dispensario →</a>
+              </div>
+            )}
+          </section>
 
           {farmacia.email && (
-            <div style={{ background: "#fff", borderTop: "1px solid #eee", padding: "3rem 2rem" }}>
-              <div style={{ maxWidth: 900, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 24 }}>
+            <section className={s.lavora}>
+              <div className={`contenitore ${s.lavoraRiga}`}>
                 <div>
-                  <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>Lavora con noi</div>
-                  <div style={{ fontFamily: "var(--font-lexend), sans-serif", fontSize: 22, fontWeight: 400, color: "#1a1a1a", marginBottom: 8 }}>Siamo sempre alla ricerca di nuove figure!</div>
-                  <p style={{ fontSize: 14, color: "#666", lineHeight: 1.7, margin: 0, maxWidth: 480 }}>
-                    Inviaci la tua candidatura e conosciamoci.
-                  </p>
+                  <span className="occhiello">Lavora con noi</span>
+                  <span className={s.lavoraTitolo}>Siamo sempre alla ricerca di nuove figure.</span>
                 </div>
                 <a
+                  className="btn btn-primario"
                   href={"mailto:" + farmacia.email + "?subject=Candidatura%20-%20" + encodeURIComponent(farmacia.nome) + "&body=Gentile%20team%2C%0D%0A%0D%0AVi%20invio%20la%20mia%20candidatura%20spontanea.%0D%0A%0D%0AIn%20allegato%20trovate%20il%20mio%20CV.%0D%0A%0D%0ACordiali%20saluti"}
                   onClick={() => trackEvent("click_candidatura", { farmacia: farmacia.nome })}
-                  style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "14px 28px", background: "#3B6D11", color: "#fff", borderRadius: 10, fontSize: 14, fontWeight: 500, textDecoration: "none", whiteSpace: "nowrap" }}
                 >
                   <IcoMail size={15} /> Invia il tuo CV
                 </a>
               </div>
-            </div>
+            </section>
           )}
-
         </main>
         <Footer />
-
       </div>
     </>
   );

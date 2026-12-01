@@ -1,0 +1,238 @@
+/*
+ * Base comune del sito FarmaP: colori, carattere, pulsanti ed elementi ricorrenti.
+ * Le pagine usano questi nomi invece di riscrivere i valori.
+ */
+
+:root {
+  /* Testo e superfici */
+  --inchiostro: #111511;
+  --testo-2: #565C55;
+  --linea: #E4E7E1;
+  --bordo-controlli: #D3D8CE;
+  --fondo: #FFFFFF;
+  --fondo-tenue: #F2F3F0;
+
+  /* Verde FarmaP scuro: stessa tinta del logo, più profonda */
+  --verde: #2F5A0E;
+  --verde-scuro: #182F06;
+  --verde-chiaro: #EDF4E4;
+  --verde-medio: #C3DAA6;
+
+  /* Zone: riga colorata prima del nome delle sedi */
+  --zona-pv: #5E8F22;
+  --zona-mi: #2F7CC0;
+  --zona-pc: #B87420;
+
+  /* Categorie di servizi: colore pieno + fondo tenue */
+  --cat-cuore: #A5321F;    --cat-cuore-bg: #FCE9E6;
+  --cat-analisi: #1D4F80;  --cat-analisi-bg: #E5EFFA;
+  --cat-prev: #2F5A0C;     --cat-prev-bg: #E6F2DA;
+  --cat-citt: #8A5200;     --cat-citt-bg: #FFF1D6;
+  --cat-terapia: #5B3A8C;  --cat-terapia-bg: #EFE7F8;
+  --cat-spec: #8A3B6E;     --cat-spec-bg: #F7E8F1;
+  --cat-altri: #17635A;    --cat-altri-bg: #E2F3F0;
+
+  --font-sito: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --larghezza: 1200px;
+  --margine: 40px;
+}
+
+@media (max-width: 640px) {
+  :root { --margine: 18px; }
+}
+
+/* ---------- Elementi di base ---------- */
+
+.sito {
+  background: var(--fondo);
+  color: var(--inchiostro);
+  font-family: var(--font-sito);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.sito main { flex: 1; }
+.sito a { color: inherit; }
+.sito :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+
+.contenitore {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding-inline: var(--margine);
+}
+
+.solo-lettori {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Titoletto di sezione: quadratino verde + testo verde */
+.occhiello {
+  font-size: 14px; font-weight: 600; color: var(--verde);
+  display: flex; align-items: center; gap: 8px;
+}
+.occhiello::before {
+  content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--verde);
+}
+
+.titolo-pagina {
+  margin: 0; font-weight: 400;
+  font-size: clamp(42px, 7vw, 80px); line-height: 1; letter-spacing: -0.035em;
+}
+
+/* ---------- Pulsanti ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px; border: 1px solid transparent;
+  font: inherit; font-size: 15px; font-weight: 500; line-height: 1.2;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn svg { flex-shrink: 0; }
+.btn-primario { background: var(--verde); color: #fff; }
+.btn-primario:hover { background: var(--verde-scuro); }
+.btn-secondario { background: #fff; color: var(--inchiostro); border-color: var(--bordo-controlli); }
+.btn-secondario:hover { border-color: var(--verde); color: var(--verde); }
+
+/* ---------- Elementi ricorrenti ---------- */
+
+/* Riga colorata della zona (Pavia, Milano, Piacenza) */
+.segno-zona {
+  display: inline-block; flex-shrink: 0;
+  width: 4px; height: 1.05em; border-radius: 2px;
+  background: var(--zona, var(--verde));
+}
+.segno-zona.grande { width: 6px; height: 0.9em; border-radius: 3px; }
+.zona-pv { --zona: var(--zona-pv); }
+.zona-mi { --zona: var(--zona-mi); }
+.zona-pc { --zona: var(--zona-pc); }
+
+/* Colori di categoria: le classi impostano --cat e --cat-bg */
+.cat-cuore   { --cat: var(--cat-cuore);   --cat-bg: var(--cat-cuore-bg); }
+.cat-analisi { --cat: var(--cat-analisi); --cat-bg: var(--cat-analisi-bg); }
+.cat-prev    { --cat: var(--cat-prev);    --cat-bg: var(--cat-prev-bg); }
+.cat-citt    { --cat: var(--cat-citt);    --cat-bg: var(--cat-citt-bg); }
+.cat-terapia { --cat: var(--cat-terapia); --cat-bg: var(--cat-terapia-bg); }
+.cat-spec    { --cat: var(--cat-spec);    --cat-bg: var(--cat-spec-bg); }
+.cat-altri   { --cat: var(--cat-altri);   --cat-bg: var(--cat-altri-bg); }
+
+/* Pillola generica (es. Distributore H24) */
+.pillola {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+}
+
+/* Stato aperta / chiusa */
+.stato {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+}
+.stato .punto { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.stato.aperta { color: var(--verde); background: var(--verde-chiaro); }
+.stato.aperta .punto { background: var(--verde); box-shadow: 0 0 0 4px var(--verde-medio); }
+.stato.chiusa { color: var(--testo-2); background: var(--fondo-tenue); }
+.stato.chiusa .punto { background: #A3A99E; }
+
+/* Etichetta "Su prenotazione" */
+.su-prenotazione {
+  display: inline-block; font-size: 12px; font-weight: 500; line-height: 1.5;
+  padding: 1px 9px; border-radius: 999px; white-space: nowrap;
+  color: var(--testo-2); background: var(--fondo-tenue); border: 1px solid #E1E4DD;
+}
+
+/* ---------- Finestra (servizio) ---------- */
+
+.velo {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(17, 21, 17, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.finestra {
+  background: #fff; border-radius: 22px; width: 100%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto; position: relative;
+  font-family: var(--font-sito); color: var(--inchiostro); line-height: 1.6;
+}
+.finestra-chiudi {
+  position: absolute; top: 18px; right: 18px; width: 40px; height: 40px;
+  border-radius: 50%; border: 0; background: var(--fondo-tenue); color: var(--inchiostro);
+  cursor: pointer; display: grid; place-items: center;
+}
+.finestra-chiudi:hover { background: var(--verde-chiaro); color: var(--verde); }
+.finestra-testa {
+  padding: 28px 72px 20px 28px; display: flex; gap: 14px; align-items: center;
+  border-bottom: 1px solid var(--linea);
+}
+.finestra-icona {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; color: var(--cat); background: var(--cat-bg);
+}
+.finestra-categoria { font-size: 13px; font-weight: 600; color: var(--cat); }
+.finestra-titolo { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
+.finestra-corpo {
+  padding: 22px 28px; display: flex; flex-direction: column; gap: 12px;
+  font-size: 15px; color: #353A34;
+}
+.finestra-corpo p { margin: 0; }
+.finestra-sezione { padding: 18px 28px; border-top: 1px solid var(--linea); }
+.finestra-sezione > small { display: block; font-size: 13px; color: var(--testo-2); margin-bottom: 8px; }
+.finestra-azioni { padding: 18px 28px 26px; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 10px; }
+.finestra-avvertenza { padding: 0 28px 22px; font-size: 12px; color: #6B7168; }
+
+.voce-espandibile { border: 1px solid var(--linea); border-radius: 12px; }
+.voce-espandibile summary {
+  padding: 12px 16px; font-weight: 500; cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; gap: 12px;
+}
+.voce-espandibile summary::-webkit-details-marker { display: none; }
+.voce-espandibile summary::after { content: "+"; color: var(--verde); font-weight: 600; }
+.voce-espandibile[open] summary::after { content: "–"; }
+.voce-espandibile > div { padding: 0 16px 14px; color: var(--testo-2); font-size: 14px; white-space: pre-line; }
+
+.elenco-chip { display: flex; flex-wrap: wrap; gap: 6px; }
+.elenco-chip a {
+  text-decoration: none; font-size: 14px; padding: 6px 12px;
+  border: 1px solid var(--linea); border-radius: 999px;
+}
+.elenco-chip a:hover { border-color: var(--verde); color: var(--verde); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* ---------- Menu in alto ---------- */
+
+.testata { background: #fff; border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 50; }
+.testata-riga {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 16px; padding-block: 14px;
+}
+.testata-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--inchiostro); font-family: var(--font-sito); font-weight: 600; font-size: 17px; }
+.testata-menu { display: flex; flex-wrap: wrap; gap: 4px; font-family: var(--font-sito); }
+.testata-menu a {
+  text-decoration: none; color: var(--testo-2); font-size: 15px;
+  padding: 8px 14px; border-radius: 999px; transition: background-color 0.15s, color 0.15s;
+}
+.testata-menu a:hover { color: var(--verde); background: var(--verde-chiaro); }
+.testata-menu a[aria-current="page"] { background: var(--verde-chiaro); color: var(--verde); font-weight: 600; }
+@media (max-width: 640px) {
+  .testata-riga { padding-block: 10px; }
+  .testata-menu { width: 100%; justify-content: space-between; }
+  .testata-menu a { font-size: 14px; padding: 7px 10px; }
+}
+
+/* ---------- Piè di pagina ---------- */
+
+.piede { background: var(--verde-scuro); color: #DCE8CF; font-family: var(--font-sito); }
+.piede-riga {
+  padding-block: 40px 48px; display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 24px; font-size: 14px; line-height: 1.6;
+}
+.piede-testo { display: flex; flex-direction: column; gap: 6px; max-width: 580px; }
+.piede-testo strong { color: #fff; font-size: 17px; font-weight: 600; }
+.piede-legale { font-size: 13px; color: #B9CCA6; }
+.piede-link { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: flex-start; }
+.piede-link a { color: #fff; text-decoration: none; font-size: 14px; padding: 4px 0; }
+.piede-link a:hover { text-decoration: underline; }

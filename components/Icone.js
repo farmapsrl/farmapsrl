@@ -42,3 +42,32 @@ export const IcoX = () => (
     <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
   </svg>
 );
+
+// Icone delle categorie di servizi: prendono il colore dal testo (currentColor).
+const tracciatiCategoria = {
+  "Cuore": <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>,
+  "Analisi e test": <path d="M12 2c-5.3 7.3-8 11.7-8 14a8 8 0 0 0 16 0c0-2.3-2.7-6.7-8-14z"/>,
+  "Prevenzione": <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>,
+  "Servizi al cittadino": <><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></>,
+  "Gestione terapia": <><rect x="2" y="9" width="20" height="6" rx="3"/><path d="M12 9v6"/></>,
+  "Specialisti in sede": <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>,
+  "Altri servizi": <><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4"/></>,
+};
+
+export const IcoCategoria = ({ titolo, size = 16 }) => (
+  <svg width={size} height={size} {...base} aria-hidden="true">
+    {tracciatiCategoria[titolo] || tracciatiCategoria["Altri servizi"]}
+  </svg>
+);
+
+export const IcoInstagram = ({ size = 16 }) => (
+  <svg width={size} height={size} {...base} aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+  </svg>
+);
+
+export const IcoFacebook = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+  </svg>
+);

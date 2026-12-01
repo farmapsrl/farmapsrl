@@ -1,0 +1,86 @@
+/* Pagina della singola sede: intestazione, fascia informazioni, servizi, cosmetici. */
+
+.testa { padding-block: 40px 40px; display: flex; flex-direction: column; gap: 22px; }
+.indietro { font-size: 14px; color: var(--testo-2); text-decoration: none; align-self: flex-start; }
+.indietro:hover { color: var(--verde); }
+.titolo { display: flex; align-items: center; gap: 18px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.h24 { color: var(--cat-altri); background: var(--cat-altri-bg); }
+.indirizzo { color: var(--testo-2); font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--linea); }
+.indirizzo:hover { color: var(--verde); border-color: var(--verde); }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Fascia con orari, telefono, email */
+.info { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.infoRiga { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+.cella { padding: 26px 24px; display: flex; gap: 14px; align-items: flex-start; border-left: 1px solid var(--linea); min-width: 0; }
+.cella:first-child { padding-left: 0; border-left: 0; }
+.cellaIcona {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--verde-chiaro); color: var(--verde);
+}
+.cellaEtichetta { display: block; font-size: 13px; color: var(--testo-2); margin-bottom: 2px; }
+.cellaValore { display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; text-decoration: none; }
+a.cellaValore:hover { color: var(--verde); }
+.orari { display: grid; grid-template-columns: auto 1fr; gap: 2px 18px; margin: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.orari dt { color: var(--testo-2); }
+.orari dd { margin: 0; font-weight: 500; }
+.orari dd.chiusa { color: #8A9086; font-weight: 400; }
+.notaOrari { margin-top: 8px; font-size: 14px; color: var(--verde); font-weight: 500; }
+@media (max-width: 860px) {
+  .infoRiga { grid-template-columns: 1fr; }
+  .cella { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); }
+  .cella:first-child { border-top: 0; }
+}
+
+/* Corpo: schede, servizi, cosmetici */
+.corpo { padding-block: 44px 72px; display: flex; flex-direction: column; gap: 32px; }
+.schede { display: flex; flex-wrap: wrap; gap: 8px; }
+.scheda {
+  font: inherit; font-size: 15px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--bordo-controlli); background: #fff; color: var(--inchiostro);
+}
+.scheda[aria-selected="true"] { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 500; }
+
+.categorie { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 36px 48px; }
+@media (max-width: 400px) { .categorie { grid-template-columns: 1fr; } }
+.catTesta { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--cat); color: var(--cat); }
+.catIcona { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--cat-bg); }
+.catNome { margin: 0; font-size: 15px; font-weight: 600; }
+.servizio {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 13px 0; border: 0; border-bottom: 1px solid var(--linea); background: none;
+  font: inherit; font-size: 17px; text-align: left; color: var(--inchiostro); cursor: pointer;
+}
+.servizio:hover .servizioNome { color: var(--verde); }
+.servizioNome { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.freccia {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 13px; background: var(--cat-bg); color: var(--cat);
+}
+
+.vuoto { color: var(--testo-2); padding: 20px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin: 0; }
+
+.marchi {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  border-top: 1px solid var(--linea); border-left: 1px solid var(--linea);
+}
+.marchio {
+  border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea);
+  padding: 28px 20px; min-height: 150px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.marchio img { max-width: 140px; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+.marchio span { font-size: 14px; color: var(--testo-2); text-align: center; }
+.notaMarchi { color: var(--testo-2); font-size: 15px; max-width: 640px; margin: 0; }
+
+.riquadro {
+  border: 1px solid var(--linea); border-radius: 18px; padding: 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+}
+.riquadro strong { display: block; font-size: 20px; font-weight: 500; }
+.riquadro span { color: var(--testo-2); font-size: 15px; }
+
+.lavora { background: var(--verde-chiaro); }
+.lavoraRiga { padding-block: 52px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+.lavoraTitolo { display: block; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; margin-top: 6px; }
