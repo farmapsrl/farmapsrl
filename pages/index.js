@@ -10,10 +10,10 @@ import useMounted from "../lib/useMounted";
 import s from "../styles/Home.module.css";
 
 const valori = [
-  { titolo: "Relazione", testo: "Sappiamo il nome di chi entra. Ricordiamo le terapie, le allergie, le abitudini." },
-  { titolo: "Preparazione", testo: "Aggiornamento costante, per dare ogni giorno il servizio migliore." },
-  { titolo: "Territorio", testo: "Ogni sede conosce il quartiere in cui si trova. Quello che offriamo nasce da lì." },
-  { titolo: "Stabilità", testo: "Lavoriamo insieme da anni. Quella continuità si riflette nel servizio." },
+  { titolo: "Relazione", testo: "Sappiamo il nome di chi entra. Ricordiamo le terapie, le allergie, le abitudini. È quello che rende utile una farmacia di prossimità." },
+  { titolo: "Preparazione", testo: "Diamo priorità al miglioramento e all'aggiornamento costante. Cerchiamo ogni giorno di dare il migliore servizio al paziente." },
+  { titolo: "Territorio", testo: "Ogni sede conosce il quartiere in cui si trova. Quello che offriamo nasce da lì — dalle persone che ci entrano ogni giorno." },
+  { titolo: "Stabilità", testo: "Lavoriamo insieme da anni. Ci conosciamo, ci fidiamo. Quella continuità si riflette nel servizio che diamo." },
 ];
 
 const pillolaZona = { Pavia: s.zonaPv, Milano: s.zonaMi, Piacenza: s.zonaPc };
