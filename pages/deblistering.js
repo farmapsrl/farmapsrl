@@ -64,10 +64,10 @@ const categorie = [
       { n: "6", titolo: "Ritiro o consegna", testo: "Il paziente o un suo delegato può ritirare la terapia in una delle nostre farmacie oppure optare per la consegna a domicilio nei casi previsti." },
     ],
     vantaggi: [
-      { titolo: "Autonomia nella gestione", testo: "Un unico blister al posto di più confezioni: il paziente sa esattamente cosa prendere e quando, senza margini di dubbio." },
-      { titolo: "Aderenza alla terapia", testo: "La chiarezza visiva dei blister aumenta la regolarità nell'assunzione, migliorando l'efficacia della cura." },
+      { titolo: "Autonomia nella gestione", testo: "Le bustine sostituiscono le confezioni: il paziente sa esattamente cosa prendere e quando, senza margini di dubbio." },
+      { titolo: "Aderenza alla terapia", testo: "Le bustine, con giorno e orario indicati, rendono più regolare l'assunzione e migliorano l'efficacia della cura." },
       { titolo: "Meno confusione", testo: "Niente più scatole aperte, foglietti illustrativi persi o dubbi su dosi già prese. Tutto è ordinato e leggibile." },
-      { titolo: "Consulenza dedicata", testo: "Il farmacista segue il paziente nel tempo, aggiornando i blister ad ogni variazione della terapia." },
+      { titolo: "Consulenza dedicata", testo: "Il farmacista segue il paziente nel tempo, aggiornando la terapia personalizzata a ogni variazione." },
       { titolo: "Risparmio di tempo", testo: "Il servizio si occupa di contattare il medico, acquisire i farmaci in farmacia e allestire la terapia: meno gestione per il paziente e per chi se ne prende cura." },
       { titolo: "Serenità per il paziente e la famiglia", testo: "Sapere che la terapia è preparata, verificata e pronta elimina l'ansia da gestione quotidiana, portando tranquillità al paziente e ai suoi familiari." },
     ],
@@ -82,7 +82,7 @@ export default function Deblistering() {
     <>
       <Head>
         <title>Deblistering | Gruppo FarmaP</title>
-        <meta name="description" content="Il servizio di deblistering del Gruppo FarmaP organizza i tuoi farmaci in blister settimanali personalizzati, per non dimenticare mai una dose." />
+        <meta name="description" content="Il servizio di deblistering del Gruppo FarmaP prepara la tua terapia personalizzata in bustine monodose, con giorno e orario di assunzione, per non dimenticare mai una dose." />
         <meta property="og:image" content={SITE_URL + "/LogoFarmaP.png"} />
       </Head>
       <div style={{ fontFamily: "var(--font-lexend), sans-serif", width: "100%", minHeight: "100vh", background: "#f7f7f5" }}>
@@ -98,7 +98,7 @@ export default function Deblistering() {
               Deblistering
             </h1>
             <p style={{ fontSize: 16, color: "#666", lineHeight: 1.8, maxWidth: 480, margin: 0 }}>
-              Confezionamento personalizzato dei farmaci in blister monodose, pensato per semplificare la gestione della terapia quotidiana.
+              La tua terapia personalizzata, preparata in bustine monodose per semplificare la gestione quotidiana dei farmaci.
             </p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, flexShrink: 0 }}>
@@ -152,7 +152,7 @@ export default function Deblistering() {
             </div>
             <div style={{ background: "#fff", border: "1px solid #eee", borderRadius: 14, padding: "1.75rem", display: "flex", flexDirection: "column", gap: 12 }}>
               <p style={{ fontSize: 14, color: "#444", lineHeight: 1.8, margin: 0 }}>
-                Il deblistering è un servizio di confezionamento personalizzato dei farmaci: le singole dosi vengono estratte dalle confezioni originali e riposte in blister monodose riportanti giorno e orario di assunzione.
+                Il deblistering è un servizio di confezionamento personalizzato dei farmaci: le singole dosi vengono estratte dalle confezioni originali e riposte in bustine monodose riportanti giorno e orario di assunzione.
               </p>
               <p style={{ fontSize: 14, color: "#444", lineHeight: 1.8, margin: 0 }}>
                 Riduce il rischio di errori nella somministrazione, alleggerisce il lavoro del personale di cura e garantisce continuità terapeutica anche nelle situazioni più complesse.
