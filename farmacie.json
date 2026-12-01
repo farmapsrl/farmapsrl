@@ -186,6 +186,7 @@
     "servizi": [
       { "nome": "Misurazione Pressione Arteriosa" },
       { "nome": "Misurazione Peso Corporeo" },
+      { "nome": "Holter Cardiaco" },
       { "nome": "Holter Pressorio" },
       { "nome": "Glicemia" },
       { "nome": "Tampone Streptococco e Covid" },
@@ -207,7 +208,7 @@
     "regione": "Lombardia",
     "indirizzo": "Farmacia Borgolombardo, Via Labriola 18, 20098 San Giuliano Milanese MI",
     "telefono": "+39 02 9848432",
-    "email": "ordini.farmaciaborgolombardo@gmail.com",
+    "email": "farmborgolombardo@gmail.com",
     "lat": 45.3986,
     "lng": 9.2836,
     "distributoreH24": false,
