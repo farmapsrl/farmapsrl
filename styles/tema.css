@@ -32,7 +32,6 @@
   --cat-spec: #8A3B6E;     --cat-spec-bg: #F7E8F1;
   --cat-altri: #17635A;    --cat-altri-bg: #E2F3F0;
 
-  --font-sito: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
   --larghezza: 1200px;
   --margine: 40px;
 }
@@ -42,6 +41,11 @@
 }
 
 /* ---------- Elementi di base ---------- */
+
+/* --font-instrument è definito da next/font sul contenitore dell'app: qui è disponibile, su :root no. */
+.sito, .finestra {
+  --font-sito: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+}
 
 .sito {
   background: var(--fondo);
@@ -54,7 +58,7 @@
   flex-direction: column;
 }
 .sito main { flex: 1; }
-.sito a { color: inherit; }
+:where(.sito) a { color: inherit; }
 .sito :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
 
 .contenitore {
