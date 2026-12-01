@@ -115,7 +115,7 @@
       { "nome": "Tampone Streptococco e Covid" },
       { "nome": "Recaller Test" },
       { "nome": "Screening Colon-Retto" },
-      { "nome": "Noleggio Ausili e Dispositivi Medici", "dettagli": ["Stampelle", "Bombole di ossigeno", "Bilancia pesa neonati"] },
+      { "nome": "Noleggio Ausili e Dispositivi Medici", "dettagli": ["Stampelle", "Bombole di ossigeno", "Tiralatte", "Bilancia pesa neonati"] },
       { "nome": "Deblistering Farmaci" },
       { "nome": "Servizi CUP" }
     ]
@@ -191,8 +191,10 @@
       { "nome": "Tampone Streptococco e Covid" },
       { "nome": "Vaccinazione Antinfluenzale" },
       { "nome": "Foratura Lobi" },
+      { "nome": "Noleggio Ausili e Dispositivi Medici", "dettagli": ["Bombole di ossigeno"] },
       { "nome": "Deblistering Farmaci" },
       { "nome": "Servizi CUP" },
+      { "nome": "Pagamento Ticket" },
       { "nome": "Screening Colon-Retto" }
     ]
   },
