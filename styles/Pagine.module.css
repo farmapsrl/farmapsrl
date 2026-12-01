@@ -1,0 +1,22 @@
+/* Pagine semplici: Linee cosmetiche, Note legali, pagina non trovata. */
+
+.testa { padding-block: 48px 36px; display: flex; flex-direction: column; gap: 18px; }
+.indietro { font-size: 14px; color: var(--testo-2); text-decoration: none; align-self: flex-start; }
+.indietro:hover { color: var(--verde); }
+.titolo { display: flex; align-items: center; gap: 18px; }
+.sotto { margin: 0; font-size: 18px; color: var(--testo-2); }
+.corpo { padding-block: 8px 80px; display: flex; flex-direction: column; gap: 28px; }
+
+/* Note legali */
+.blocco { border-top: 1px solid var(--linea); padding-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px 40px; }
+@media (max-width: 760px) { .blocco { grid-template-columns: 1fr; } }
+.dati { margin: 0; display: grid; grid-template-columns: auto 1fr; }
+.dati dt, .dati dd { padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.dati dt { color: var(--testo-2); padding-right: 32px; }
+.dati dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.paragrafo { margin: 0; color: #353A34; max-width: 680px; }
+
+/* Pagina non trovata */
+.nonTrovata { padding-block: 96px 120px; display: flex; flex-direction: column; gap: 22px; }
+.codice { font-size: 14px; font-weight: 600; color: var(--verde); letter-spacing: 0.08em; }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
