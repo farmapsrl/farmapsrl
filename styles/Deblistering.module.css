@@ -1,0 +1,60 @@
+/* Pagina Deblistering: presentazione, destinatari, processo e vantaggi, sedi, contatti. */
+
+.hero { padding-block: 64px 64px; display: flex; flex-direction: column; gap: 28px; }
+.heroRiga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+.heroTesto { margin: 0; max-width: 560px; font-size: 20px; color: var(--testo-2); line-height: 1.5; }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.blocco { border-top: 1px solid var(--linea); }
+.bloccoRiga { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 40px; }
+.lato { flex: 1 1 220px; }
+.contenuto { flex: 3 1 600px; min-width: 0; }
+.h2 { margin: 0; font-weight: 400; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.025em; }
+.apertura { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; letter-spacing: -0.015em; margin: 0 0 20px; max-width: 760px; }
+.testo { color: var(--testo-2); max-width: 680px; margin: 0; }
+
+/* A chi si rivolge: tre colonne con linee sottili */
+.tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+.tre > div { padding: 0 28px; border-left: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.tre > div:first-child { padding-left: 0; border-left: 0; }
+.tre > div::before { content: ""; width: 28px; height: 2px; background: var(--verde); }
+.tre h3 { margin: 0; font-size: 24px; font-weight: 400; letter-spacing: -0.015em; }
+.tre p { margin: 0; color: var(--testo-2); font-size: 15px; }
+@media (max-width: 760px) { .tre { grid-template-columns: 1fr; row-gap: 32px; } .tre > div { padding: 0; border-left: 0; } }
+
+/* Come funziona: schede, processo, vantaggi */
+.schede { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--linea); border-radius: 999px; margin: 28px 0 40px; }
+.scheda { font: inherit; font-size: 15px; border: 0; background: none; padding: 9px 18px; border-radius: 999px; cursor: pointer; color: var(--testo-2); }
+.scheda[aria-selected="true"] { background: var(--verde); color: #fff; font-weight: 500; }
+.due { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+@media (max-width: 900px) { .due { grid-template-columns: 1fr; gap: 44px; } }
+.sottoTitolo { font-size: 13px; font-weight: 600; color: var(--testo-2); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 18px; }
+.passi { list-style: none; margin: 0; padding: 0; counter-reset: passo; }
+.passi li { counter-increment: passo; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding-bottom: 26px; position: relative; }
+.passi li::before {
+  content: counter(passo); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--verde-medio);
+  color: var(--verde); display: grid; place-items: center; font-size: 15px; font-weight: 500; background: #fff; position: relative; z-index: 1;
+}
+.passi li:not(:last-child)::after { content: ""; position: absolute; left: 19.5px; top: 40px; bottom: 0; width: 1px; background: var(--linea); }
+.passi h4 { margin: 8px 0 4px; font-size: 17px; font-weight: 500; }
+.passi p { margin: 0; color: var(--testo-2); font-size: 15px; }
+.vantaggi { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vantaggi li { padding: 16px 0; border-top: 1px solid var(--linea); display: grid; grid-template-columns: 20px 1fr; gap: 12px; }
+.vantaggi li:last-child { border-bottom: 1px solid var(--linea); }
+.vantaggi svg { margin-top: 4px; color: var(--verde); }
+.vantaggi strong { display: block; font-weight: 500; font-size: 16px; }
+.vantaggi span { color: var(--testo-2); font-size: 15px; }
+
+/* Dove si attiva */
+.colonne { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; margin-top: 28px; }
+@media (max-width: 900px) { .colonne { grid-template-columns: 1fr; row-gap: 28px; } }
+.zonaTesta { margin: 0; display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--inchiostro); font-size: 16px; font-weight: 600; }
+.sede { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--linea); text-decoration: none; }
+.sede:hover .sedeNome { color: var(--verde); }
+.sedeNome { font-weight: 500; }
+.sedeCitta { font-size: 14px; color: var(--testo-2); text-align: right; }
+
+/* Contatti */
+.contatti { background: var(--verde-chiaro); }
+.contattiRiga { padding-block: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+.contattiTesto { margin: 10px 0 0; color: var(--testo-2); max-width: 520px; }
