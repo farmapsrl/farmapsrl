@@ -105,6 +105,13 @@
     "lng": 9.1798107,
     "orarioApertura": { "lun_ven": ["08:30", "12:30", "15:30", "19:30"], "sab": ["08:30", "12:30"], "dom": null },
     "orari": [["Lun–Ven", "8:30–12:30 / 15:30–19:30"], ["Sabato", "8:30–12:30"], ["Domenica", "Chiusa"]],
+    "cosmetici": [
+      { "brand": "Lierac", "logo": "/cosmetici/lierac.png" },
+      { "brand": "Apivita", "logo": "/cosmetici/apivita.png", "scale": 1.3 },
+      { "brand": "Uriage", "logo": "/cosmetici/uriage.png" },
+      { "brand": "Narika", "logo": "/cosmetici/narika.png" },
+      { "brand": "Phyto", "logo": "/cosmetici/phyto.png" }
+    ],
     "servizi": [
       { "nome": "Misurazione Pressione Arteriosa" },
       { "nome": "Holter Cardiaco" },
@@ -219,6 +226,11 @@
       ["Sabato", "8:30–12:30"],
       ["Domenica", "Chiusa"]
     ],
+    "cosmetici": [
+      { "brand": "L'Erbolario", "logo": "/cosmetici/logo-lerbolario.png" },
+      { "brand": "Farmacisti per la Ricerca", "logo": "/cosmetici/farmacisti-per-la-ricerca.png" },
+      { "brand": "Rougj", "logo": "/cosmetici/rougj.png" }
+    ],
     "servizi": [
       { "nome": "Misurazione Pressione Arteriosa" },
       { "nome": "ECG" },
@@ -305,7 +317,8 @@
       { "brand": "Narika", "logo": "/cosmetici/narika.png" },
       { "brand": "Caudalie", "logo": "/cosmetici/caudalie.png" },
       { "brand": "La Roche-Posay", "logo": "/cosmetici/laroche-posay.png" },
-      { "brand": "Farmacisti per la Ricerca", "logo": "/cosmetici/farmacisti-per-la-ricerca.png" }
+      { "brand": "Farmacisti per la Ricerca", "logo": "/cosmetici/farmacisti-per-la-ricerca.png" },
+      { "brand": "Phyto", "logo": "/cosmetici/phyto.png" }
     ],
     "orarioApertura": { "lun_sab": ["08:00", "19:30"], "dom": null },
     "orari": [["Lun–Sab", "8:00–19:30"], ["Domenica", "Chiusa"]],
