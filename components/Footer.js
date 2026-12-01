@@ -12,6 +12,9 @@ export default function Footer() {
           <span style={{ fontSize: 11, color: "#767676", marginTop: 4 }}>
             © {new Date().getFullYear()} Gruppo FarmaP · Tutti i diritti riservati
           </span>
+          <span style={{ fontSize: 11, color: "#767676" }}>
+            FarmaP S.r.l. · Via Privata Cesare Mangili 2, 20124 Milano · P.IVA e C.F. 11936690962
+          </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "flex-end" }}>
           <a href="https://www.linkedin.com/company/farmap-srl/" target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#0A66C2", textDecoration: "none", fontSize: 12, fontWeight: 500, padding: "10px 0", minHeight: 44 }}>

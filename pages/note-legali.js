@@ -7,7 +7,8 @@ import { SITE_URL } from "../lib/site";
 const voci = [
   { label: "Ragione sociale", valore: "FarmaP Srl" },
   { label: "P.IVA", valore: "11936690962" },
-  { label: "Sede legale", valore: "Via Cesare Mangili 2, 20124 Milano" },
+  { label: "Codice fiscale", valore: "11936690962" },
+  { label: "Sede legale", valore: "Via Privata Cesare Mangili 2, 20124 Milano" },
   { label: "Email", valore: "info@farmaciagiardino.it" },
   { label: "PEC", valore: "farmap@legalmail.it" },
   { label: "REA", valore: "MI-2631718" },
