@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import farmacie from "../farmacie.json";
 import Nav from "../components/Nav";
@@ -42,6 +43,7 @@ export default function PaginaFarmacia({ farmacia }) {
 
   const aperta = mounted ? isAperta(farmacia) : false;
   const haServizi = farmacia.servizi && farmacia.servizi.length > 0;
+  const haCosmetici = farmacia.cosmetici && farmacia.cosmetici.length > 0;
   const servizioCorrente = modal ? farmacia.servizi.find((s) => s.nome === modal) : null;
   // Se c'è un testo per la regione della farmacia, mostra solo quello al posto dei sottoservizi regionali.
   const descrizioneRegionale = modal && descrizioniRegionali[modal] ? descrizioniRegionali[modal][farmacia.regione] : null;
@@ -265,7 +267,7 @@ export default function PaginaFarmacia({ farmacia }) {
 
           <div style={{ padding: "4rem 2rem" }}>
             <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-              {farmacia.cosmetici && farmacia.cosmetici.length > 0 && (
+              {haServizi && haCosmetici && (
                 <div style={{ display: "flex", gap: 28, marginBottom: 32, marginTop: 16, borderBottom: "2px solid #eee", paddingBottom: 12 }}>
                   {haServizi && (
                     <span style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: 1, fontWeight: 700, color: "#3B6D11", borderBottom: "2px solid #3B6D11", paddingBottom: 12, marginBottom: -14, cursor: "default" }}>
@@ -335,6 +337,22 @@ export default function PaginaFarmacia({ farmacia }) {
                       </div>
                     );
                   })}
+                </div>
+              ) : haCosmetici ? (
+                // Sedi senza servizi ma con cosmetici (es. la parafarmacia): mostra direttamente i marchi.
+                <div style={{ marginBottom: 48, marginTop: 16 }}>
+                  <div style={{ fontSize: 11, color: "#7A9E6A", textTransform: "uppercase", letterSpacing: 1, marginBottom: 20 }}>Linee cosmetiche</div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 20 }}>
+                    {farmacia.cosmetici.map((c, i) => (
+                      <div key={i} style={{ background: "#fff", border: "1px solid #eee", borderRadius: 14, padding: "2rem 1.5rem", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, minHeight: 140 }}>
+                        <Image src={c.logo} alt={c.brand} width={200} height={70} style={{ maxWidth: "100%", width: "auto", height: "auto", maxHeight: 70, objectFit: "contain", transform: `scale(${c.scale || 1})` }} />
+                        <span style={{ fontSize: 13, color: "#555", fontWeight: 500, textAlign: "center" }}>{c.brand}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p style={{ fontSize: 14, color: "#666", lineHeight: 1.8, marginTop: 24 }}>
+                    Oltre ai marchi in evidenza, questa sede tratta un&apos;ampia selezione di prodotti cosmetici e dermatologici di altri brand. Se non trovi ciò che cerchi, puoi richiederlo direttamente: provvederemo all&apos;ordine nel minor tempo possibile.
+                  </p>
                 </div>
               ) : (
                 <div style={{ marginBottom: 48, padding: "2rem", background: "#fff", border: "1px solid #eee", borderRadius: 14, fontSize: 14, color: "#666" }}>
