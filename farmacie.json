@@ -123,6 +123,7 @@
       { "nome": "Recaller Test" },
       { "nome": "Screening Colon-Retto" },
       { "nome": "Noleggio Ausili e Dispositivi Medici", "dettagli": ["Stampelle", "Bombole di ossigeno", "Tiralatte", "Bilancia pesa neonati"] },
+      { "nome": "Noleggio Magnetoterapia" },
       { "nome": "Deblistering Farmaci" },
       { "nome": "Servizi CUP" }
     ]

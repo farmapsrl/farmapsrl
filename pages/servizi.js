@@ -115,8 +115,9 @@ export default function Servizi() {
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
           <div style={{ fontSize: 11, color: "#3B6D11", textTransform: "uppercase", letterSpacing: 2, marginBottom: 12 }}>Gruppo FarmaP</div>
           <h1 style={{ fontFamily: "var(--font-lexend), sans-serif", fontSize: 48, fontWeight: 400, lineHeight: 1.15, marginBottom: 16 }}>I nostri servizi</h1>
-          <p style={{ fontSize: 16, color: "#666", lineHeight: 1.8, maxWidth: 500 }}>
-            La farmacia è il primo punto di contatto con il sistema sanitario. Ci impegniamo a rendere accessibili esami, analisi e prestazioni che spesso richiedono lunghe attese o spostamenti — vicino a casa, senza appuntamento.
+          <p style={{ fontSize: 16, color: "#666", lineHeight: 1.8, maxWidth: 640 }}>
+            La farmacia è il primo punto di contatto con il sistema sanitario.<br />
+            Ci impegniamo a rendere accessibili esami, analisi e prestazioni che spesso richiedono lunghe attese o spostamenti — vicino a casa, nel minor tempo possibile.
           </p>
         </div>
       </div>
